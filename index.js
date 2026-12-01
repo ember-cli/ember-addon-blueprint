@@ -34,8 +34,7 @@ module.exports = {
       );
     }
 
-    // noBuild doesn't exist because of how ember-cli normalizes args
-    let noBuild = options.build === false;
+    let noBuild = isNoBuild(options);
 
     return {
       name: options.name,
@@ -54,7 +53,7 @@ module.exports = {
         '--pnpm': isPnpm(options),
         '--npm': isNpm(options),
         '--typescript': options.typescript,
-        '--no-build': options.noBuild,
+        '--no-build': noBuild,
       }),
       ciProvider: options.ciProvider,
       noBuild,
@@ -83,7 +82,7 @@ module.exports = {
       );
     }
 
-    if (options.noBuild) {
+    if (isNoBuild(options)) {
       files = files.filter((filename) => {
         if (filename.endsWith('rollup.config.mjs')) return false;
         if (filename.endsWith('babel.publish.config.cjs')) return false;
@@ -173,6 +172,11 @@ function buildBlueprintOptions(blueprintOptions) {
   }
 
   return '';
+}
+
+// ember-cli parses `--no-build` as `build: false`, so there is no `noBuild` option.
+function isNoBuild(options) {
+  return options.build === false;
 }
 
 // These methods exist because in ember-cli 5.4, package manager handling
