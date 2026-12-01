@@ -1,0 +1,22 @@
+import { module, test } from 'qunit';
+import { visit } from '@ember/test-helpers';
+import { setupApplicationTest } from 'ember-qunit';
+
+const engine = '<%= name %>';
+<% if (routelessEngine) { %>
+// Before Ember 7.5, render() uses a renderer without {{mount}}, so the host's
+// application template mounts the engine.
+const application = <template>{{mount engine}}</template>;
+<% } %>
+module('Acceptance | engine', function (hooks) {
+  setupApplicationTest(hooks);
+
+  test('the host mounts the engine', async function (assert) {
+<% if (routelessEngine) { %>    this.owner.register('template:application', application);
+
+    await visit('/');
+<% } else { %>    await visit('/<%= engineMountName %>');
+<% } %>
+    assert.dom('[data-test-engine]').hasText(engine);
+  });
+});

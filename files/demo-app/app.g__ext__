@@ -1,6 +1,8 @@
 import EmberApp from 'ember-strict-application-resolver';
 import EmberRouter from '@ember/routing/router';
-import PageTitleService from 'ember-page-title/services/page-title';
+import PageTitleService from 'ember-page-title/services/page-title';<% if (engine) { %>
+import * as Engine from '../src/engine.<%= ext %>';<% if (routableEngine) { %>
+import routeMap from '../src/routes.<%= ext %>';<% } %><% } %>
 
 class Router extends EmberRouter {
   location = 'history';
@@ -31,8 +33,23 @@ export class App extends EmberApp {
      *
      * See: https://rfcs.emberjs.com/id/1132-default-strict-resolver
      */
-    ...import.meta.glob('./templates/**/*', { eager: true }),
-  };
+    ...import.meta.glob('./templates/**/*', { eager: true }),<% if (engine) { %>
+    // The engine, from source. A host registers it through @embroider/compat
+    // or the engine runtime's Vite plugin.
+    './engines/<%= name %>': Engine,<% if (routableEngine) { %>
+    './route-maps/<%= name %>': routeMap,<% } %><% } %>
+  };<% if (engine) { %>
+
+  // The host's side of the engine's `dependencies`.
+  engines = {
+    '<%= name %>': {
+      dependencies: { services: [], externalRoutes: {} },
+    },
+  };<% } %>
 }
 
-Router.map(function () {});
+Router.map(function () {<% if (routableEngine) { %>
+  this.mount('<%= name %>'<% if (engineMountName !== name) { %>, {
+    as: '<%= engineMountName %>',
+  }<% } %>);
+<% } %>});

@@ -4,7 +4,9 @@ import * as QUnit from 'qunit';
 import { setApplication } from '@ember/test-helpers';
 import { setup } from 'qunit-dom';
 import { start as qunitStart, setupEmberOnerrorValidation } from 'ember-qunit';
-import { setTesting } from '@embroider/macros';
+import { setTesting } from '@embroider/macros';<% if (engine) { %>
+import * as Engine from '../src/engine.<%= ext %>';<% if (routableEngine) { %>
+import routeMap from '../src/routes.<%= ext %>';<% } %><% } %>
 
 class Router extends EmberRouter {
   location = 'none';
@@ -15,11 +17,26 @@ class TestApp extends EmberApp {
   modules = {
     './router': Router,
     // add any custom services here
-    // import.meta.glob('./services/*', { eager: true }),
-  };
+    // import.meta.glob('./services/*', { eager: true }),<% if (engine) { %>
+    // The engine, from source. A host registers it through @embroider/compat
+    // or the engine runtime's Vite plugin.
+    './engines/<%= name %>': Engine,<% if (routableEngine) { %>
+    './route-maps/<%= name %>': routeMap,<% } %><% } %>
+  };<% if (engine) { %>
+
+  // The host's side of the engine's `dependencies`.
+  engines = {
+    '<%= name %>': {
+      dependencies: { services: [], externalRoutes: {} },
+    },
+  };<% } %>
 }
 
-Router.map(function () {});
+Router.map(function () {<% if (routableEngine) { %>
+  this.mount('<%= name %>'<% if (engineMountName !== name) { %>, {
+    as: '<%= engineMountName %>',
+  }<% } %>);
+<% } %>});
 
 export function start() {
   setTesting(true);
