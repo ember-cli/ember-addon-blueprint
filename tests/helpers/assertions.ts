@@ -17,6 +17,7 @@ interface AssertGeneratedOptions {
   expectedStaticFiles?: string[];
   packageManager?: string;
   typeScript?: boolean;
+  noBuild?: boolean;
   existingMonorepo?: boolean;
 }
 
@@ -33,6 +34,7 @@ export async function assertGeneratedCorrectly({
   expectedStaticFiles = ['README.md', 'LICENSE.md'],
   packageManager = 'npm',
   typeScript = false,
+  noBuild = false,
   existingMonorepo = false,
 }: AssertGeneratedOptions) {
   let addonPath = path.join(projectRoot);
@@ -50,6 +52,18 @@ export async function assertGeneratedCorrectly({
     expect(await fse.pathExists(pathToFile), `${pathToFile} exists`).toBe(true);
   }
 
+  if (noBuild) {
+    for (let buildFile of [
+      'rollup.config.mjs',
+      'babel.publish.config.cjs',
+      'tsconfig.publish.json',
+    ]) {
+      let pathToFile = path.join(addonPath, buildFile);
+
+      expect(await fse.pathExists(pathToFile), `${pathToFile} does not exist`).toBe(false);
+    }
+  }
+
   if (!existingMonorepo) {
     await matchesFixture('.prettierrc.mjs', { cwd: projectRoot });
 
@@ -61,6 +75,7 @@ export async function assertGeneratedCorrectly({
       testAppName,
       packageManager,
       typeScript,
+      noBuild,
     });
   }
 }
@@ -73,6 +88,7 @@ interface AssertECUOptions {
   testAppName?: string;
   packageManager: string;
   typeScript: boolean;
+  noBuild?: boolean;
 }
 
 export async function assertCorrectECUJson({
@@ -83,6 +99,7 @@ export async function assertCorrectECUJson({
   testAppName,
   packageManager,
   typeScript,
+  noBuild = false,
 }: AssertECUOptions) {
   let configPath = path.join(projectRoot, 'config/ember-cli-update.json');
   let json = await fse.readJSON(configPath);
@@ -106,6 +123,12 @@ export async function assertCorrectECUJson({
     expect(json.packages[0].blueprints[0].options).toContain(`--typescript`);
   } else {
     expect(json.packages[0].blueprints[0].options).not.toContain(`--typescript`);
+  }
+
+  if (noBuild) {
+    expect(json.packages[0].blueprints[0].options).toContain(`--no-build`);
+  } else {
+    expect(json.packages[0].blueprints[0].options).not.toContain(`--no-build`);
   }
 
   if (addonLocation) {

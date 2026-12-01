@@ -64,10 +64,11 @@ for (let packageManager of SUPPORTED_PACKAGE_MANAGERS) {
     });
 
     it('was generated correctly', async () => {
-      assertGeneratedCorrectly({
+      await assertGeneratedCorrectly({
         projectRoot: addonDir,
         packageManager,
         typeScript: false,
+        noBuild: true,
       });
     });
 
