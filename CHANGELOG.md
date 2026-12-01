@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-01)
+
+* @ember/addon-blueprint 0.22.1 (patch)
+
+#### :bug: Bug Fix
+* `@ember/addon-blueprint`
+  * [#173](https://github.com/ember-cli/ember-addon-blueprint/pull/173) Leave the build config out of --no-build addons ([@aklkv](https://github.com/aklkv))
+
+#### Committers: 1
+- Alexey Kulakov ([@aklkv](https://github.com/aklkv))
+
 ## Release (2026-11-30)
 
 * @ember/addon-blueprint 0.22.0 (minor)
