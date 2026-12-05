@@ -6,6 +6,21 @@ let date = new Date();
 
 const description = 'The default blueprint for Embroider v2 addons.';
 
+const ENGINE_TYPES = ['lazy', 'eager', 'routeless'];
+
+// The package an engine extends and its host provides. ember-engines hasn't
+// published a v2 runtime yet (ember-engines/ember-engines#924), so this is the
+// name the spike there uses.
+const ENGINE_RUNTIME = 'ember-engines-runtime';
+
+const ENGINE_FILES = [
+  'src/engine.__ext__',
+  'src/routes.__ext__',
+  'src/styles.css',
+  'src/templates/application.g__ext__',
+  'tests/engine-test.g__ext__',
+];
+
 function stringifyAndNormalize(contents) {
   return `${JSON.stringify(contents, null, 2)}\n`;
 }
@@ -13,6 +28,9 @@ function stringifyAndNormalize(contents) {
 const replacers = {
   'package.json'(locals, content) {
     return this.updatePackageJson(locals, content);
+  },
+  '.try.mjs'(locals, content) {
+    return locals.engine ? engineTryScenarios(content) : content;
   },
 };
 
@@ -35,6 +53,7 @@ module.exports = {
     }
 
     let noBuild = isNoBuild(options);
+    let engine = engineType(options.engine);
 
     return {
       name: options.name,
@@ -54,10 +73,19 @@ module.exports = {
         '--npm': isNpm(options),
         '--typescript': options.typescript,
         '--no-build': noBuild,
+        [engine === 'lazy' ? '--engine' : `--engine=${engine}`]: Boolean(engine),
       }),
       ciProvider: options.ciProvider,
       noBuild,
       hasBuild: !noBuild,
+      engine: Boolean(engine),
+      lazyEngine: engine === 'lazy',
+      routableEngine: engine === 'lazy' || engine === 'eager',
+      routelessEngine: engine === 'routeless',
+      engineRuntime: ENGINE_RUNTIME,
+      engineClassName: engineClassName(options.name),
+      // A route can't be called `@scope/name`, so a scoped engine mounts as `name`.
+      engineMountName: options.name.split('/').pop(),
     };
   },
 
@@ -80,6 +108,20 @@ module.exports = {
       files = files.filter(
         (filename) => !filename.match(/.*\.ts$/) && !ignoredFiles.includes(filename),
       );
+    }
+
+    let engine = engineType(options.engine);
+
+    if (engine) {
+      let notForEngines = ['src/index.__ext__', 'src/template-registry.ts'];
+
+      if (engine === 'routeless') {
+        notForEngines.push('src/routes.__ext__');
+      }
+
+      files = files.filter((filename) => !notForEngines.includes(filename));
+    } else {
+      files = files.filter((filename) => !ENGINE_FILES.includes(filename));
     }
 
     if (isNoBuild(options)) {
@@ -115,6 +157,10 @@ module.exports = {
       delete contents.devDependencies['rollup'];
 
       contents.scripts['lint:publish'] = 'publint run --level error';
+    }
+
+    if (locals.engine) {
+      updateEnginePackageJson(locals, contents);
     }
 
     if (locals.npm) {
@@ -157,6 +203,112 @@ module.exports = {
     return fileInfo;
   },
 };
+
+function engineType(engine) {
+  if (engine === undefined || engine === false) {
+    return undefined;
+  }
+
+  if (engine === true || engine === '') {
+    return 'lazy';
+  }
+
+  if (ENGINE_TYPES.includes(engine)) {
+    return engine;
+  }
+
+  throw new Error(
+    `Unknown engine type '${engine}'. Use --engine for a lazy routable engine, --engine=eager or --engine=routeless.`,
+  );
+}
+
+function engineClassName(name) {
+  let base = name
+    .split('/')
+    .pop()
+    .replace(/(^|[-_.])(\w)/g, (_, _separator, char) => char.toUpperCase());
+
+  // `Engine` alone would shadow the class it extends.
+  if (base.endsWith('Engine') && base !== 'Engine') {
+    return base;
+  }
+
+  return `${base}Engine`;
+}
+
+/**
+ * Engines need Ember 7.2, the first with the strict resolver's `modules`, so
+ * they skip the older LTS scenarios. Without those, nothing uses the compat
+ * build setup at the top of the file either.
+ */
+function engineTryScenarios(content) {
+  let start = content.indexOf('export default {');
+  let tooOld = /^ {4}\{\n {6}name: 'ember-lts-(\d+)\.(\d+)',\n[\s\S]*?^ {4}\},\n/gm;
+  let config = content.slice(start).replace(tooOld, (scenario, major, minor) => {
+    let supported = Number(major) > 7 || (Number(major) === 7 && Number(minor) >= 2);
+
+    return supported ? scenario : '';
+  });
+
+  if (/compat(Files|Deps)/.test(config)) {
+    return content.slice(0, start) + config;
+  }
+
+  return config;
+}
+
+/**
+ * An engine's public API is its `engine` module and, if it's routable, its
+ * route map. Hosts reach everything else through the engine's own `modules`,
+ * so it has no index, no app re-exports and no wildcard exports.
+ */
+function updateEnginePackageJson(locals, contents) {
+  let entry = (name) => {
+    if (locals.noBuild) {
+      return `./src/${name}.${locals.ext}`;
+    }
+
+    if (locals.typescript) {
+      return { types: `./declarations/${name}.d.ts`, default: `./dist/${name}.js` };
+    }
+
+    return `./dist/${name}.js`;
+  };
+
+  contents.keywords.push('ember-engine');
+
+  contents.exports = {
+    './engine': entry('engine'),
+    './engine.js': entry('engine'),
+  };
+
+  if (locals.routableEngine) {
+    contents.exports['./routes'] = entry('routes');
+    contents.exports['./routes.js'] = entry('routes');
+
+    // Hosts load the route map with the app, even when the engine is lazy.
+    contents['ember-addon']['implicit-modules'] = ['./routes.js'];
+  }
+
+  contents.exports['./addon-main.js'] = './addon-main.cjs';
+
+  if (locals.lazyEngine) {
+    contents['ember-addon']['lazy-engine'] = true;
+  }
+
+  // An unbuilt engine publishes an unexpanded import.meta.glob, which RFC 939
+  // doesn't allow.
+  if (locals.noBuild) {
+    contents.private = true;
+  }
+
+  // There's no published version to depend on yet.
+  contents.peerDependencies = {
+    ...contents.peerDependencies,
+    [ENGINE_RUNTIME]: '*',
+  };
+  contents.devDependencies[ENGINE_RUNTIME] = '*';
+}
 
 function buildBlueprintOptions(blueprintOptions) {
   let blueprintOptionsFiltered = Object.keys(blueprintOptions).filter((option) => {

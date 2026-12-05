@@ -52,6 +52,18 @@ Example:
 npx ember-cli@latest addon my-addon -b @ember/addon-blueprint --typescript
 ```
 
+#### `--engine`
+
+Sets up the new addon as an engine. `--engine` makes a lazy, routable engine; `--engine=eager` makes a routable engine that loads with the host, and `--engine=routeless` one the host renders with `{{mount}}`. The `=` is required: ember-cli reads `--engine routeless` as a file pattern.
+
+Engines extend a runtime that isn't published yet ([ember-engines#924](https://github.com/ember-engines/ember-engines/pull/924)), so a generated engine can't install its dependencies until it is.
+
+Example:
+
+```bash
+npx ember-cli@latest addon my-engine -b @ember/addon-blueprint --engine
+```
+
 ### Updating the addon
 
 The blueprint supports `ember-cli-update` to update your addon with any changes that occurred in the blueprint since you created the addon. So to update your addons boilerplate, simply run `ember-cli-update` (or `npx ember-cli-update` if you haven't installed it globally).

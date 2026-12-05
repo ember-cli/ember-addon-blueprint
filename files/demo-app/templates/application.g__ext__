@@ -7,5 +7,9 @@ const greeting = 'hello';
 
   <h1>Welcome to ember!</h1>
 
-  {{greeting}}, world!
+  {{greeting}}, world!<% if (routableEngine) { %>
+
+  {{outlet}}<% } else if (routelessEngine) { %>
+
+  {{mount "<%= name %>"}}<% } %>
 </template>
