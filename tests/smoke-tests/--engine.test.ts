@@ -60,7 +60,17 @@ describe('--engine', () => {
     expect(rollup).not.toContain('appReexports');
 
     expect(await read('src/engine.js')).toContain('export default class MyEngine extends Engine');
-    expect(await read('tests/test-helper.js')).toContain(`'./engines/my-engine': Engine`);
+    expect(await read('src/engine.js')).not.toMatch(/^\s*dependencies =/m);
+
+    let vite = await read('vite.config.mjs');
+    expect(vite).toContain(`import { engines } from 'ember-engines-runtime/vite';`);
+    expect(vite).toContain('engines(),');
+    for (let app of ['demo-app/app.gjs', 'tests/test-helper.js']) {
+      let source = await read(app);
+      expect(source).toContain(`import { modules as engineModules } from 'virtual:ember-engines';`);
+      expect(source).toContain('...engineModules,');
+      expect(source).not.toContain('engines = {');
+    }
   });
 
   it('only tries Ember versions an engine supports', async () => {
@@ -101,9 +111,9 @@ describe('--engine', () => {
     expect(publish).toContain('"./src/engine.ts"');
     expect(publish).toContain('"./src/routes.ts"');
     expect(publish).not.toContain('"./src/**/*"');
-    expect(await read('unpublished-development-types/index.d.ts')).toContain(
-      `declare module '*.css';`,
-    );
+    let devTypes = await read('unpublished-development-types/index.d.ts');
+    expect(devTypes).toContain(`declare module 'virtual:ember-engines'`);
+    expect(devTypes).not.toContain('ImportMeta');
   });
 
   it('generates a routeless TypeScript engine', async () => {

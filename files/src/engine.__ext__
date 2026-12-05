@@ -10,7 +10,8 @@ export default class <%= engineClassName %> extends Engine {
     eager: true,
   });
 
-  // What the host has to provide: services it shares, and the host routes
-  // `<LinkToExternal>` can point at.
-  dependencies = { services: [], externalRoutes: [] };
+  // What a host has to provide, if anything: services it shares, and the host
+  // routes `<LinkToExternal>` can point at. Each host maps them in its
+  // `engines['<%= name %>'].dependencies`.
+  // dependencies = { services: ['store'], externalRoutes: ['home'] };
 }
