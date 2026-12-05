@@ -4,8 +4,8 @@ import { setupApplicationTest } from 'ember-qunit';
 
 const engine = '<%= name %>';
 <% if (routelessEngine) { %>
-// Before Ember 7.5, render() uses a renderer without {{mount}}, so the host's
-// application template mounts the engine.
+// Before Ember 7.5, a rendering test can't {{mount}} an engine, so this test
+// boots the demo app and mounts the engine from its application template.
 const application = <template>{{mount engine}}</template>;
 <% } %>
 module('Acceptance | engine', function (hooks) {
