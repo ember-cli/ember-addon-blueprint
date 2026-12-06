@@ -49,4 +49,23 @@ describe(`declarations-configuration`, () => {
       ]);
     });
   });
+
+  describe('types', () => {
+    it('knows import.meta.glob and CSS imports, like lint:types does', async () => {
+      let src = path.join(helper.projectRoot, 'src');
+
+      await fse.mkdirp(path.join(src, 'widgets'));
+      await fs.writeFile(path.join(src, 'widgets/a.ts'), `export default 'a';\n`);
+      await fs.writeFile(path.join(src, 'registry.css'), `.registry {}\n`);
+      await fs.writeFile(
+        path.join(src, 'registry.ts'),
+        `import './registry.css';\n\nexport const widgets = import.meta.glob('./widgets/*.ts', { eager: true });\n`,
+      );
+
+      let buildResult = await helper.build();
+
+      expect(buildResult.exitCode).toEqual(0);
+      expect(await dirContents(declarationsDir)).toContain('registry.d.ts');
+    });
+  });
 });
