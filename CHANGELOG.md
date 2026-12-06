@@ -1,5 +1,22 @@
 # Changelog
 
+## Release (2026-12-06)
+
+* @ember/addon-blueprint 0.23.0 (minor)
+
+#### :rocket: Enhancement
+* `@ember/addon-blueprint`
+  * [#175](https://github.com/ember-cli/ember-addon-blueprint/pull/175) Update blueprint dependencies ([@github-actions[bot]](https://github.com/apps/github-actions))
+
+#### :bug: Bug Fix
+* `@ember/addon-blueprint`
+  * [#176](https://github.com/ember-cli/ember-addon-blueprint/pull/176) Load vite/client types in the declarations build ([@aklkv](https://github.com/aklkv))
+  * [#173](https://github.com/ember-cli/ember-addon-blueprint/pull/173) Leave the build config out of --no-build addons ([@aklkv](https://github.com/aklkv))
+
+#### Committers: 2
+- Alexey Kulakov ([@aklkv](https://github.com/aklkv))
+- GitHub Actions [Bot] ([@github-actions](https://github.com/apps/github-actions))
+
 ## Release (2026-11-30)
 
 * @ember/addon-blueprint 0.22.0 (minor)
