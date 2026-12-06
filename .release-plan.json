@@ -2,17 +2,21 @@
   "solution": {
     "@ember/addon-blueprint": {
       "impact": "minor",
-      "oldVersion": "0.21.0",
-      "newVersion": "0.22.0",
+      "oldVersion": "0.22.0",
+      "newVersion": "0.23.0",
       "tagName": "latest",
       "constraints": [
         {
           "impact": "minor",
           "reason": "Appears in changelog section :rocket: Enhancement"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :bug: Bug Fix"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-11-30)\n\n* @ember/addon-blueprint 0.22.0 (minor)\n\n#### :rocket: Enhancement\n* `@ember/addon-blueprint`\n  * [#170](https://github.com/ember-cli/ember-addon-blueprint/pull/170) Expand import.meta.glob in the addon build ([@aklkv](https://github.com/aklkv))\n\n#### Committers: 1\n- Alexey Kulakov ([@aklkv](https://github.com/aklkv))\n"
+  "description": "## Release (2026-12-06)\n\n* @ember/addon-blueprint 0.23.0 (minor)\n\n#### :rocket: Enhancement\n* `@ember/addon-blueprint`\n  * [#175](https://github.com/ember-cli/ember-addon-blueprint/pull/175) Update blueprint dependencies ([@github-actions[bot]](https://github.com/apps/github-actions))\n\n#### :bug: Bug Fix\n* `@ember/addon-blueprint`\n  * [#176](https://github.com/ember-cli/ember-addon-blueprint/pull/176) Load vite/client types in the declarations build ([@aklkv](https://github.com/aklkv))\n  * [#173](https://github.com/ember-cli/ember-addon-blueprint/pull/173) Leave the build config out of --no-build addons ([@aklkv](https://github.com/aklkv))\n\n#### Committers: 2\n- Alexey Kulakov ([@aklkv](https://github.com/aklkv))\n- GitHub Actions [Bot] ([@github-actions](https://github.com/apps/github-actions))\n"
 }
