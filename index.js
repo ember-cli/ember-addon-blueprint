@@ -87,6 +87,7 @@ module.exports = {
         if (filename.endsWith('rollup.config.mjs')) return false;
         if (filename.endsWith('babel.publish.config.cjs')) return false;
         if (filename.endsWith('tsconfig.publish.json')) return false;
+        if (filename.endsWith('push-dist.yml')) return false;
 
         return true;
       });
@@ -107,6 +108,8 @@ module.exports = {
         './*': './src/*',
         './*.css': './src/*.css',
       };
+
+      contents.files = contents.files.filter((file) => file !== 'dist' && file !== 'declarations');
 
       delete contents.scripts.build;
       delete contents.scripts.prepack;
