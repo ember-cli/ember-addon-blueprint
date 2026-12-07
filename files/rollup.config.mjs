@@ -17,7 +17,12 @@ export default {
   // You can augment this if you need to.
   output: addon.output(),
 
-  plugins: [
+  plugins: [<% if (engine) { %>
+    // A host imports only the engine<% if (routableEngine) { %> and its route map<% } %>. It reaches everything
+    // else through the engine's own `modules`, so nothing goes into the app
+    // tree either. Keep package.json#exports aligned with this.
+    addon.publicEntrypoints(['engine.js'<% if (routableEngine) { %>, 'routes.js'<% } %>]),
+<% } else { %>
     // These are the modules that users should be able to import from your
     // addon. Anything not listed here may get optimized away.
     // By default all your JavaScript modules (**/*.js) will be importable.
@@ -36,7 +41,7 @@ export default {
       'modifiers/**/*.js',
       'services/**/*.js',
     ]),
-
+<% } %>
     // Follow the V2 Addon rules about dependencies. Your code can import from
     // `dependencies` and `peerDependencies` as well as standard Ember-provided
     // package names.
