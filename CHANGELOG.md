@@ -1,5 +1,21 @@
 # Changelog
 
+## Release (2026-12-07)
+
+* @ember/addon-blueprint 0.23.1 (patch)
+
+#### :bug: Bug Fix
+* `@ember/addon-blueprint`
+  * [#179](https://github.com/ember-cli/ember-addon-blueprint/pull/179) Leave the rest of the build setup out of --no-build addons ([@aklkv](https://github.com/aklkv))
+
+#### :memo: Documentation
+* `@ember/addon-blueprint`
+  * [#177](https://github.com/ember-cli/ember-addon-blueprint/pull/177) Document the --no-build option in the README ([@ef4](https://github.com/ef4))
+
+#### Committers: 2
+- Alexey Kulakov ([@aklkv](https://github.com/aklkv))
+- Edward Faulkner ([@ef4](https://github.com/ef4))
+
 ## Release (2026-12-06)
 
 * @ember/addon-blueprint 0.23.0 (minor)
