@@ -61,6 +61,7 @@ describe('--engine', () => {
 
     expect(await read('src/engine.js')).toContain('export default class MyEngine extends Engine');
     expect(await read('src/engine.js')).not.toMatch(/^\s*dependencies =/m);
+    expect(await read('src/routes.js')).toBe('export default function () {}\n');
 
     let vite = await read('vite.config.mjs');
     expect(vite).toContain(`import { engines } from 'ember-engines-runtime/vite';`);

@@ -46,6 +46,7 @@ Things to know:
 <% if (lazyEngine) { %>
 - Laziness is package metadata (`lazy-engine` in `package.json`), so the engine is lazy in every environment.<% } %><% if (routableEngine) { %>
 - Import CSS from `src/engine`, never from `src/routes`. Hosts load the route map eagerly, so CSS imported there ends up in the host's CSS.
+- `src/routes` exports the route map as a plain function. Hosts that use ember-resolver need 13.3 or later to accept it.
 - A routable engine nested in another is built from the host's root owner, so its route map and `dependencies` live on the host.<% } %>
 - Add the addon services the engine looks up by name to `modules` in `src/engine`. Nothing merges an addon's app tree into the engine, and a missing entry renders nothing, without an error.
 - The mount point is the host's choice, and one engine can be mounted more than once.
