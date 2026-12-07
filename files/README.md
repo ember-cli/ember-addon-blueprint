@@ -30,23 +30,53 @@ Router.map(function () {
 {{mount "<%= name %>"}}
 ```
 <% } %>
-A host registers the engine through `@embroider/compat`, or through the engine runtime's Vite plugin when it doesn't use compat.
-
-The host provides what `dependencies` in `src/engine` asks for, under its `engines` map:
+The host registers the engine with the engine runtime's Vite plugin:
 
 ```js
-engines = {
-  '<%= name %>': {
-    dependencies: { services: [], externalRoutes: {} },
-  },
-};
+// vite.config.mjs
+import { engines } from '<%= engineRuntime %>/vite';
+
+export default defineConfig({
+  plugins: [
+    ember(),
+    engines(),
+    // ...the app's other plugins
+  ],
+});
 ```
+
+Then it adds the engine's modules to its own, and provides what `dependencies` in `src/engine` asks for under its `engines` map:
+
+```js
+// app/app.js
+import Application from '@ember/application';
+import { modules as engineModules } from 'virtual:ember-engines';
+
+export default class App extends Application {
+  modules = {
+    // ...the app's own modules
+    ...engineModules,
+  };
+
+  engines = {
+    '<%= name %>': {
+      dependencies: { services: [], externalRoutes: {} },
+    },
+  };
+}
+```
+
+<details>
+<summary>Hosts that use ember-resolver</summary>
+
+A host that uses ember-resolver registers the engine through `@embroider/compat` instead of the Vite plugin, and declares the same `engines` map.<% if (routableEngine) { %> It needs ember-resolver 13.3 or later to accept the plain-function route map that `src/routes` exports.<% } %>
+
+</details>
 
 Things to know:
 <% if (lazyEngine) { %>
 - Laziness is package metadata (`lazy-engine` in `package.json`), so the engine is lazy in every environment.<% } %><% if (routableEngine) { %>
 - Import CSS from `src/engine`, never from `src/routes`. Hosts load the route map eagerly, so CSS imported there ends up in the host's CSS.
-- `src/routes` exports the route map as a plain function. Hosts that use ember-resolver need 13.3 or later to accept it.
 - A routable engine nested in another is built from the host's root owner, so its route map and `dependencies` live on the host.<% } %>
 - Add the addon services the engine looks up by name to `modules` in `src/engine`. Nothing merges an addon's app tree into the engine, and a missing entry renders nothing, without an error.
 - The mount point is the host's choice, and one engine can be mounted more than once.
