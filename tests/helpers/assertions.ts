@@ -57,11 +57,22 @@ export async function assertGeneratedCorrectly({
       'rollup.config.mjs',
       'babel.publish.config.cjs',
       'tsconfig.publish.json',
+      '.github/workflows/push-dist.yml',
     ]) {
       let pathToFile = path.join(addonPath, buildFile);
 
       expect(await fse.pathExists(pathToFile), `${pathToFile} does not exist`).toBe(false);
     }
+
+    let contributing = await fse.readFile(path.join(addonPath, 'CONTRIBUTING.md'), 'utf8');
+
+    expect(addonPackageJson.files, 'files has nothing that only a build makes').toEqual([
+      'addon-main.cjs',
+      'src',
+    ]);
+    expect(contributing, 'CONTRIBUTING.md has no build step').not.toContain(
+      '## Building the addon',
+    );
   }
 
   if (!existingMonorepo) {
