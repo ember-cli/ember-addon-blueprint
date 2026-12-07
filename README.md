@@ -52,6 +52,22 @@ Example:
 npx ember-cli@latest addon my-addon -b @ember/addon-blueprint --typescript
 ```
 
+#### `--no-build`
+
+Sets up the new addon without a build step. The addon publishes its `src` directory directly, and its `package.json` `exports` point at `src` instead of `dist`.
+
+This option is **appropriate for a private addon** that is consumed directly in a monorepo, where the added step of publishing to NPM is not needed and where you can guarantee that the app's build configuration is in sync with the addon's requirements.
+
+This option is **not appropriate for a public addon** that's published to NPM, because it's better to pay the cost and complexity of building your addon once at publish time instead of making every consuming app do it separately. 
+
+This leaves out `rollup.config.mjs`, `babel.publish.config.cjs`, and `tsconfig.publish.json`, along with the `build` and `prepack` scripts and the `@embroider/addon-dev`, `@ember/library-tsconfig`, and `rollup` dev dependencies.
+
+Example:
+
+```bash
+npx ember-cli@latest addon my-addon -b @ember/addon-blueprint --no-build
+```
+
 ### Updating the addon
 
 The blueprint supports `ember-cli-update` to update your addon with any changes that occurred in the blueprint since you created the addon. So to update your addons boilerplate, simply run `ember-cli-update` (or `npx ember-cli-update` if you haven't installed it globally).
