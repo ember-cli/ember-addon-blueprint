@@ -2,21 +2,17 @@
   "solution": {
     "@ember/addon-blueprint": {
       "impact": "patch",
-      "oldVersion": "0.23.0",
-      "newVersion": "0.23.1",
+      "oldVersion": "0.23.1",
+      "newVersion": "0.23.2",
       "tagName": "latest",
       "constraints": [
         {
           "impact": "patch",
           "reason": "Appears in changelog section :bug: Bug Fix"
-        },
-        {
-          "impact": "patch",
-          "reason": "Appears in changelog section :memo: Documentation"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-07)\n\n* @ember/addon-blueprint 0.23.1 (patch)\n\n#### :bug: Bug Fix\n* `@ember/addon-blueprint`\n  * [#179](https://github.com/ember-cli/ember-addon-blueprint/pull/179) Leave the rest of the build setup out of --no-build addons ([@aklkv](https://github.com/aklkv))\n\n#### :memo: Documentation\n* `@ember/addon-blueprint`\n  * [#177](https://github.com/ember-cli/ember-addon-blueprint/pull/177) Document the --no-build option in the README ([@ef4](https://github.com/ef4))\n\n#### Committers: 2\n- Alexey Kulakov ([@aklkv](https://github.com/aklkv))\n- Edward Faulkner ([@ef4](https://github.com/ef4))\n"
+  "description": "## Release (2026-12-08)\n\n* @ember/addon-blueprint 0.23.2 (patch)\n\n#### :bug: Bug Fix\n* `@ember/addon-blueprint`\n  * [#180](https://github.com/ember-cli/ember-addon-blueprint/pull/180) Give a clear error for `--in-repo` ([@ef4](https://github.com/ef4))\n\n#### Committers: 1\n- Edward Faulkner ([@ef4](https://github.com/ef4))\n"
 }
