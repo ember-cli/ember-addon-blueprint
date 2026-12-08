@@ -54,7 +54,7 @@ export async function assertGeneratedCorrectly({
 
   if (noBuild) {
     for (let buildFile of [
-      'rollup.config.mjs',
+      'rolldown.config.mjs',
       'babel.publish.config.cjs',
       'tsconfig.publish.json',
       '.github/workflows/push-dist.yml',
