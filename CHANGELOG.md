@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-08)
+
+* @ember/addon-blueprint 0.23.2 (patch)
+
+#### :bug: Bug Fix
+* `@ember/addon-blueprint`
+  * [#180](https://github.com/ember-cli/ember-addon-blueprint/pull/180) Give a clear error for `--in-repo` ([@ef4](https://github.com/ef4))
+
+#### Committers: 1
+- Edward Faulkner ([@ef4](https://github.com/ef4))
+
 ## Release (2026-12-07)
 
 * @ember/addon-blueprint 0.23.1 (patch)
