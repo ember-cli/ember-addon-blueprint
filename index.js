@@ -34,6 +34,17 @@ module.exports = {
       );
     }
 
+    if (isInRepo(options)) {
+      throw new Error(
+        `This blueprint does not support --in-repo. In-repo addons are not supported for v2 addons. ` +
+          `The recommended replacement is a monorepo: make your repo a workspace ` +
+          `(using pnpm or npm workspaces) and generate the addon as its own real package inside it. ` +
+          `Run this blueprint from the directory where the package should live, without '--in-repo', ` +
+          `then add the addon to your app's dependencies. ` +
+          `Consider '--no-build' if the addon will only be consumed within the monorepo.`,
+      );
+    }
+
     let noBuild = isNoBuild(options);
 
     return {
@@ -180,6 +191,13 @@ function buildBlueprintOptions(blueprintOptions) {
 // ember-cli parses `--no-build` as `build: false`, so there is no `noBuild` option.
 function isNoBuild(options) {
   return options.build === false;
+}
+
+// The classic addon blueprint accepted `--in-repo`. Depending on the command,
+// ember-cli hands it to us as `inRepo` or, where it's registered as an alias
+// of `--in-repo-addon`, as `inRepoAddon`.
+function isInRepo(options) {
+  return Boolean(options.inRepo || options.inRepoAddon);
 }
 
 // These methods exist because in ember-cli 5.4, package manager handling
