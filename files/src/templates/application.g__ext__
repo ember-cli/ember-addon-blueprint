@@ -1,0 +1,16 @@
+<% if (routelessEngine) { %>import { precompileTemplate } from '@ember/template-compilation';
+
+const name = '<%= name %>';
+
+// {{mount}} calls a routeless engine's application template as a template
+// factory, so it can't be a <template> yet (emberjs/ember.js#21807).
+export default precompileTemplate('<h2 data-test-engine>{{name}}</h2>', {
+  strictMode: true,
+  scope: () => ({ name }),
+});
+<% } else { %><template>
+  <h2 data-test-engine><%= name %></h2>
+
+  {{outlet}}
+</template>
+<% } %>

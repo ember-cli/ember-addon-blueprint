@@ -49,6 +49,7 @@ jobs:
           - test-app-location
           - addon-only
           - in-repo
+          - engine
 
           # existing monorepo
           - monorepo with npm

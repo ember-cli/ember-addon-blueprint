@@ -1,0 +1,17 @@
+import Engine from '<%= engineRuntime %>/engine';
+import './styles.css';
+
+export default class <%= engineClassName %> extends Engine {
+  engineName = '<%= name %>';
+
+  // Everything the engine resolves by name. Add the addon services it looks up
+  // by name here too: v2 addons don't merge them into the engine for you.
+  modules = import.meta.glob('./{templates,routes,controllers,services}/**/*', {
+    eager: true,
+  });
+
+  // What a host has to provide, if anything: services it shares, and the host
+  // routes `<LinkToExternal>` can point at. Each host maps them in its
+  // `engines['<%= name %>'].dependencies`.
+  // dependencies = { services: ['store'], externalRoutes: ['home'] };
+}

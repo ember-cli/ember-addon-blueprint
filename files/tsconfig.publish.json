@@ -5,7 +5,11 @@
  */
 {
   "extends": "@ember/library-tsconfig",
-  "include": ["./src/**/*", "./unpublished-development-types/**/*"],
+<% if (routableEngine) { %>  "include": [
+    "./src/engine.<%= ext %>",
+    "./src/routes.<%= ext %>",
+    "./unpublished-development-types/**/*"
+  ],<% } else if (engine) { %>  "include": ["./src/engine.<%= ext %>", "./unpublished-development-types/**/*"],<% } else { %>  "include": ["./src/**/*", "./unpublished-development-types/**/*"],<% } %>
   "compilerOptions": {
     "allowJs": true,
     "declarationDir": "declarations",
