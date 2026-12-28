@@ -60,7 +60,7 @@ This option is **appropriate for a private addon** that is consumed directly in 
 
 This option is **not appropriate for a public addon** that's published to NPM, because it's better to pay the cost and complexity of building your addon once at publish time instead of making every consuming app do it separately. 
 
-This leaves out `rollup.config.mjs`, `babel.publish.config.cjs`, and `tsconfig.publish.json`, along with the `build` and `prepack` scripts and the `@embroider/addon-dev`, `@ember/library-tsconfig`, and `rollup` dev dependencies.
+This leaves out `rollup.config.mjs`, `babel.publish.config.cjs`, `tsconfig.publish.json`, and the `push-dist.yml` workflow, along with the `build` and `prepack` scripts, the `dist` and `declarations` entries in `files`, and the `@embroider/addon-dev`, `@ember/library-tsconfig`, and `rollup` dev dependencies.
 
 Example:
 
