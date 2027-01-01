@@ -13,11 +13,11 @@ importers:
         version: 3.7.1
     devDependencies:
       prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
+        specifier: ^3.10.3
+        version: 3.10.3
       prettier-plugin-ember-template-tag:
         specifier: 2.1.0
-        version: 2.1.0(prettier@3.10.1)
+        version: 2.1.0(prettier@3.10.3)
       release-plan:
         specifier: ^0.18.0
         version: 0.18.0
@@ -3280,8 +3280,8 @@ packages:
     engines: {node: '>=10.13.0'}
     hasBin: true
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -7826,17 +7826,17 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.1
 
-  prettier-plugin-ember-template-tag@2.1.0(prettier@3.10.1):
+  prettier-plugin-ember-template-tag@2.1.0(prettier@3.10.3):
     dependencies:
       '@babel/core': 7.28.4
       content-tag: 4.0.0
-      prettier: 3.10.1
+      prettier: 3.10.3
     transitivePeerDependencies:
       - supports-color
 
   prettier@2.8.8: {}
 
-  prettier@3.10.1: {}
+  prettier@3.10.3: {}
 
   pretty-ms@9.2.0:
     dependencies:
